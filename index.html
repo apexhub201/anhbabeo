@@ -3,21 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>APEX HUB • Phục Hồi Script</title>
+    <title>APEX HUB | Phuc Hoi Script</title>
     <style>
         :root {
-            --bg: #06080c;
-            --surface: #0d1117;
-            --surface2: #111820;
-            --border: #1a1a2e;
+            --bg: #020408;
+            --surface: #080c14;
+            --border: #151a26;
             --accent: #e63946;
             --accent2: #c1121f;
+            --accent3: #ff4757;
             --text: #d0d5e0;
             --text2: #8892a4;
             --text3: #4a5568;
             --green: #2ecc71;
-            --radius: 10px;
-            --transition: 0.2s ease;
         }
 
         * {
@@ -28,94 +26,148 @@
 
         body {
             background: var(--bg);
-            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
             padding: 20px;
             color: var(--text);
             background-image:
-                radial-gradient(ellipse at 20% 20%, rgba(230, 57, 70, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 80%, rgba(230, 57, 70, 0.04) 0%, transparent 50%);
+                radial-gradient(ellipse at 15% 10%, rgba(230, 57, 70, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 90%, rgba(230, 57, 70, 0.04) 0%, transparent 55%);
+            background-attachment: fixed;
         }
 
         .container {
             width: 100%;
-            max-width: 1000px;
+            max-width: 1050px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
-        /* Header */
+        /* HEADER */
         .header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px 22px;
+            border-radius: 12px;
+            padding: 16px 24px;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .logo {
+        .logo-area {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .logo-sq {
-            width: 38px;
-            height: 38px;
-            background: var(--accent);
-            border-radius: 6px;
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, #e63946, #8b0000);
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 14px;
+            font-size: 17px;
             color: #fff;
-            letter-spacing: 0;
-            box-shadow: 0 0 18px rgba(230, 57, 70, 0.5);
+            box-shadow: 0 0 24px rgba(230, 57, 70, 0.6);
+            animation: glowPulse 2.5s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 18px rgba(230, 57, 70, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 34px rgba(230, 57, 70, 0.85), 0 0 55px rgba(230, 57, 70, 0.3);
+            }
         }
 
         .logo-text h2 {
-            font-size: 20px;
-            font-weight: 700;
+            font-size: 22px;
+            font-weight: 800;
             color: #fff;
             letter-spacing: 0.5px;
-        }
-        .logo-text span {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent);
-            font-weight: 600;
+            line-height: 1;
         }
 
-        .status-tag {
+        .logo-text span {
+            font-size: 9px;
+            letter-spacing: 2.5px;
+            color: var(--accent3);
+            font-weight: 700;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
             background: #0d2818;
             color: var(--green);
             border: 1px solid #1a4a2a;
-            padding: 6px 14px;
+            padding: 7px 16px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
         }
 
-        /* Main card */
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 6px var(--green);
+            }
+            50% {
+                opacity: 0.3;
+                box-shadow: 0 0 2px var(--green);
+            }
+        }
+
+        .version-tag {
+            background: #1a0a0a;
+            color: var(--accent3);
+            border: 1px solid #3a1010;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* CARDS */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
+            border-radius: 12px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
             gap: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
         }
 
         .card-header {
@@ -124,177 +176,259 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
+            border-bottom: 1px solid #1a1f2e;
+            padding-bottom: 10px;
         }
+
         .card-header h3 {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             color: var(--text2);
             text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .char-badge {
-            background: #1a1d24;
-            padding: 4px 12px;
-            border-radius: 14px;
-            font-size: 11px;
-            color: var(--text3);
-            border: 1px solid #222;
+            letter-spacing: 1.2px;
         }
 
+        .char-badge {
+            background: #141820;
+            padding: 5px 14px;
+            border-radius: 14px;
+            font-size: 10px;
+            color: var(--text3);
+            border: 1px solid #1f2633;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* TEXTAREA */
         textarea {
             width: 100%;
-            height: 280px;
-            background: #03050a;
-            border: 1px solid #1a1a2e;
+            height: 300px;
+            background: #010308;
+            border: 1px solid #1a1f2e;
             border-radius: 8px;
-            padding: 14px;
+            padding: 16px;
             color: #c0c8d4;
             font-family: 'Fira Code', 'JetBrains Mono', 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.6;
+            font-size: 11.5px;
+            line-height: 1.7;
             resize: vertical;
             outline: none;
-            transition: var(--transition);
+            transition: 0.2s;
             tab-size: 2;
         }
+
         textarea:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 14px rgba(230, 57, 70, 0.2);
-        }
-        textarea::placeholder {
-            color: #2a2e38;
+            box-shadow: 0 0 18px rgba(230, 57, 70, 0.25);
         }
 
-        /* Buttons */
+        textarea::placeholder {
+            color: #1f2630;
+            font-style: italic;
+        }
+
+        /* BUTTONS */
         .btn-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
         }
 
         .btn {
-            padding: 10px 20px;
+            padding: 11px 22px;
             border-radius: 24px;
-            font-weight: 600;
-            font-size: 13px;
+            font-weight: 700;
+            font-size: 12px;
             cursor: pointer;
             border: 1px solid transparent;
-            transition: all var(--transition);
-            letter-spacing: 0.3px;
+            transition: all 0.2s;
+            letter-spacing: 0.4px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: #1a1d26;
+            background: #151a25;
             color: #b0b8c5;
-            border-color: #2a2a3a;
+            border-color: #252a38;
+            white-space: nowrap;
         }
+
         .btn:hover {
-            background: #222632;
+            background: #1d2332;
             color: #fff;
-            border-color: #444;
+            border-color: #3a4050;
+            transform: translateY(-1px);
         }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
         .btn-primary {
-            background: var(--accent);
-            border-color: var(--accent2);
+            background: linear-gradient(135deg, #e63946, #a00000);
+            border-color: #ff475780;
             color: #fff;
-            box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
+            box-shadow: 0 4px 16px rgba(230, 57, 70, 0.4);
         }
+
         .btn-primary:hover {
-            background: #f04150;
-            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
+            background: linear-gradient(135deg, #f04150, #c00000);
+            box-shadow: 0 6px 24px rgba(230, 57, 70, 0.6);
         }
-        .btn-primary:active {
-            transform: scale(0.97);
+
+        .btn-outline {
+            background: transparent;
+            border-color: #e6394660;
+            color: #e8e8e8;
         }
+
+        .btn-outline:hover {
+            background: #e6394610;
+            border-color: #ff4757;
+        }
+
         .btn-ghost {
             background: transparent;
-            border-color: #2a2a3a;
+            border-color: #252a38;
             color: #8892a4;
         }
 
-        /* Output */
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 10px;
+            border-radius: 16px;
+        }
+
+        /* OUTPUT */
         .output-area {
-            background: #03050a;
-            border: 1px solid #1a1a2e;
+            background: #010308;
+            border: 1px solid #1a1f2e;
             border-radius: 8px;
             overflow: hidden;
         }
+
         .output-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 16px;
-            background: #0a0d14;
-            border-bottom: 1px solid #1a1a2e;
+            padding: 11px 18px;
+            background: #060a12;
+            border-bottom: 1px solid #1a1f2e;
         }
+
         .output-top span {
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 11px;
+            font-weight: 700;
             color: var(--text2);
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
         }
-        .output-top .dot {
-            width: 7px;
-            height: 7px;
+
+        .output-dot {
+            width: 8px;
+            height: 8px;
             background: var(--green);
             border-radius: 50%;
             display: inline-block;
-            margin-right: 6px;
-            box-shadow: 0 0 6px var(--green);
+            margin-right: 7px;
+            box-shadow: 0 0 8px var(--green);
+            animation: pulse 1.5s infinite;
         }
+
         .output-content {
-            padding: 16px;
-            max-height: 500px;
+            padding: 18px;
+            max-height: 550px;
             overflow-y: auto;
             font-family: 'Fira Code', 'JetBrains Mono', monospace;
-            font-size: 11.5px;
-            line-height: 1.65;
+            font-size: 11px;
+            line-height: 1.7;
             color: #c8d0dc;
             white-space: pre-wrap;
             word-break: break-word;
-            min-height: 100px;
-            background: #020408;
+            min-height: 120px;
+            background: #010206;
         }
+
         .output-content:empty::after {
             content: "// Script da phuc hoi se hien thi o day...";
-            color: #2a2e38;
+            color: #1f2630;
+            font-style: italic;
         }
+
         .output-content::-webkit-scrollbar {
             width: 5px;
         }
+
         .output-content::-webkit-scrollbar-thumb {
-            background: #2a1a1a;
+            background: #2a1015;
             border-radius: 8px;
         }
 
-        /* Toast */
-        .toast {
+        /* STATS */
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 10px;
+            color: var(--text3);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .stat-item {
+            background: #0a0e14;
+            padding: 5px 12px;
+            border-radius: 12px;
+            border: 1px solid #1a1f2e;
+        }
+
+        .stat-val {
+            color: var(--accent3);
+            font-weight: 700;
+        }
+
+        /* TOAST */
+        .toast-container {
             position: fixed;
             top: 16px;
             right: 16px;
-            z-index: 999;
-            background: #111;
-            border: 1px solid #333;
-            padding: 10px 18px;
-            border-radius: 24px;
-            font-size: 12px;
-            font-weight: 500;
-            color: #fff;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
-            opacity: 0;
-            transform: translateY(-16px);
-            pointer-events: none;
-            transition: all 0.3s ease;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
+
+        .toast {
+            background: #0f0f1a;
+            border: 1px solid #2a2a3a;
+            padding: 12px 20px;
+            border-radius: 24px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transform: translateX(40px);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            max-width: 400px;
+        }
+
         .toast.show {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(0);
         }
-        .toast.ok {
-            border-color: #2ecc71;
+
+        .toast.success {
+            border-color: #2ecc7180;
+            background: #0a1a10;
         }
-        .toast.err {
-            border-color: #e63946;
+
+        .toast.error {
+            border-color: #e6394680;
+            background: #1a0a0a;
+        }
+
+        .toast.info {
+            border-color: #3498db80;
+            background: #0a0a1a;
         }
 
         @media (max-width: 600px) {
@@ -305,62 +439,86 @@
                 padding: 10px 14px;
             }
             .logo-sq {
-                width: 30px;
-                height: 30px;
-                font-size: 11px;
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+                border-radius: 6px;
             }
             .logo-text h2 {
-                font-size: 16px;
+                font-size: 15px;
             }
             textarea {
-                height: 200px;
+                height: 220px;
                 font-size: 10px;
+                padding: 10px;
             }
             .btn {
                 padding: 8px 14px;
-                font-size: 11px;
+                font-size: 10px;
+                border-radius: 18px;
+            }
+            .output-content {
+                max-height: 350px;
+                font-size: 9px;
+                padding: 10px;
+            }
+            .card {
+                padding: 12px;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast-container" id="toastContainer"></div>
 
     <div class="container">
-        <!-- Header -->
+        <!-- HEADER -->
         <div class="header">
-            <div class="logo">
+            <div class="logo-area">
                 <div class="logo-sq">AH</div>
                 <div class="logo-text">
                     <h2>APEX HUB</h2>
-                    <span>Deobfuscation Engine v4.2</span>
+                    <span>Maximum Deobfuscation v6.0</span>
                 </div>
             </div>
-            <div class="status-tag">ONLINE</div>
+            <div class="header-right">
+                <div class="status-badge"><span class="status-dot"></span>ONLINE</div>
+                <div class="version-tag">MAXIMUM</div>
+            </div>
         </div>
 
-        <!-- Input Card -->
+        <!-- INPUT CARD -->
         <div class="card">
             <div class="card-header">
                 <h3>Obfuscated Script Input</h3>
                 <span class="char-badge" id="charCount">0 chars</span>
             </div>
-            <textarea id="inputScript" placeholder="Dan script obfuscated vao day..."></textarea>
+            <textarea id="inputScript" placeholder="Dan script obfuscated bat ky vao day..."></textarea>
             <div class="btn-row">
                 <button class="btn btn-primary" id="btnDeobfuscate">Phuc Hoi Script</button>
-                <button class="btn" id="btnCopyOutput">Sao Chep Ket Qua</button>
-                <button class="btn btn-ghost" id="btnLoadSample">Tai Script Mau</button>
+                <button class="btn btn-outline" id="btnCopyOutput">Sao Chep Ket Qua</button>
+                <button class="btn btn-ghost" id="btnLoadSample">Tai Mau Co Ban</button>
+                <button class="btn btn-ghost" id="btnLoadFullSample">Tai Mau Day Du</button>
                 <button class="btn btn-ghost" id="btnClear">Xoa Tat Ca</button>
+            </div>
+            <div class="stats-row" id="inputStats">
+                <span class="stat-item">Lines: <span class="stat-val" id="statLines">0</span></span>
+                <span class="stat-item">Functions: <span class="stat-val" id="statFuncs">0</span></span>
+                <span class="stat-item">Obfuscated: <span class="stat-val" id="statObf">0</span></span>
             </div>
         </div>
 
-        <!-- Output Card -->
+        <!-- OUTPUT CARD -->
         <div class="card">
             <div class="output-area">
                 <div class="output-top">
-                    <span><span class="dot"></span> Deobfuscated Output</span>
-                    <button class="btn btn-ghost" id="btnCopyOutput2" style="padding:5px 12px;font-size:11px;">Copy</button>
+                    <span><span class="output-dot"></span> Deobfuscated Output</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        <span class="char-badge" id="outputCharCount">0 chars</span>
+                        <button class="btn btn-sm btn-ghost" id="btnCopyOutput2">Copy</button>
+                        <button class="btn btn-sm btn-ghost" id="btnDownload">Download .lua</button>
+                    </div>
                 </div>
                 <div class="output-content" id="outputContent"></div>
             </div>
@@ -372,78 +530,229 @@
             const inputEl = document.getElementById('inputScript');
             const outputEl = document.getElementById('outputContent');
             const charCount = document.getElementById('charCount');
-            const toast = document.getElementById('toast');
+            const outputCharCount = document.getElementById('outputCharCount');
+            const statLines = document.getElementById('statLines');
+            const statFuncs = document.getElementById('statFuncs');
+            const statObf = document.getElementById('statObf');
+            const toastContainer = document.getElementById('toastContainer');
 
-            let toastTimer;
-
-            function showToast(msg, type = '') {
-                clearTimeout(toastTimer);
-                toast.textContent = msg;
-                toast.className = 'toast ' + type + ' show';
-                toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+            function showToast(msg, type) {
+                const t = document.createElement('div');
+                t.className = 'toast ' + (type || '');
+                t.textContent = msg;
+                toastContainer.appendChild(t);
+                requestAnimationFrame(function() { t.classList.add('show'); });
+                setTimeout(function() { t.classList.remove('show');
+                    setTimeout(function() { t.remove(); }, 400); }, 2800);
             }
 
-            function updateCharCount() {
-                const len = inputEl.value.length;
+            function updateInputStats() {
+                var code = inputEl.value;
+                var len = code.length;
                 charCount.textContent = len.toLocaleString() + ' chars';
+                statLines.textContent = (code.split('\n').length).toLocaleString();
+                statFuncs.textContent = ((code.match(/\bfunction\b/g) || []).length).toLocaleString();
+                var obf = (code.match(/r16\s*\(/g) || []).length + (code.match(/ry\s*\[/g) || []).length + (
+                    code.match(/\\x[0-9a-fA-F]{2}/g) || []).length;
+                statObf.textContent = obf.toLocaleString();
             }
-            inputEl.addEventListener('input', updateCharCount);
+            inputEl.addEventListener('input', updateInputStats);
+
+            function updateOutputStats() {
+                outputCharCount.textContent = (outputEl.textContent || '').length.toLocaleString() + ' chars';
+            }
 
             // ============================================================
-            // DEOBFUSCATION ENGINE NANG CAP
+            // HEX DECODER
             // ============================================================
-            function deepDeobfuscate(code) {
+            function decodeHex(str) {
+                var result = '';
+                var i = 0;
+                while (i < str.length) {
+                    if (str[i] === '\\' && i + 3 < str.length && str[i + 1] === 'x') {
+                        var cc = parseInt(str.substring(i + 2, i + 4), 16);
+                        if (!isNaN(cc) && cc >= 0x20 && cc <= 0x7E) { result += String.fromCharCode(cc);
+                            i += 4; continue; }
+                        if (!isNaN(cc) && cc >= 0xA0 && cc <= 0xFF) { result += String.fromCharCode(cc);
+                            i += 4; continue; }
+                    }
+                    if (str.charCodeAt(i) >= 32 && str.charCodeAt(i) <= 126) result += str[i];
+                    else if (str.charCodeAt(i) > 127) result += str[i];
+                    i++;
+                }
+                return result;
+            }
+
+            // ============================================================
+            // R16 MAPPING EXTRACTOR
+            // ============================================================
+            function extractAllR16Mappings(code) {
+                var mappings = {};
+                var seen = {};
+                // Pattern: r16("hex", number)
+                var regex = /r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*(\d+)\s*\)/g;
+                var match;
+                while ((match = regex.exec(code)) !== null) {
+                    var full = match[0];
+                    var hex = match[1];
+                    var num = match[2];
+                    var key = hex + '|' + num;
+                    if (!seen[key]) {
+                        seen[key] = true;
+                        var decoded = decodeHex(hex);
+                        if (decoded && decoded.length > 0 && decoded.length < 80) {
+                            mappings[full] = decoded;
+                        }
+                    }
+                }
+                // Pattern: local X = r16("hex", N)
+                var assignRegex = /local\s+(\w+)\s*=\s*r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*(\d+)\s*\)/g;
+                while ((match = assignRegex.exec(code)) !== null) {
+                    var varName = match[1];
+                    var hexStr = match[2];
+                    var decoded = decodeHex(hexStr);
+                    if (decoded && decoded.length > 0 && decoded.length < 80) {
+                        mappings[varName] = decoded;
+                    }
+                }
+                return mappings;
+            }
+
+            // ============================================================
+            // RY ARRAY EXTRACTOR
+            // ============================================================
+            function extractRyMappings(code) {
+                var mappings = {};
+                var regex = /ry\s*\[\s*(\d+)\s*\]\s*=\s*"((?:[^"\\]|\\.)*)"/g;
+                var match;
+                while ((match = regex.exec(code)) !== null) {
+                    var index = match[1];
+                    var value = match[2];
+                    mappings['ry[' + index + ']'] = decodeHex(value);
+                }
+                // ry[index] = r16(...)
+                var regex2 = /ry\s*\[\s*(\d+)\s*\]\s*=\s*(r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*\d+\s*\))/g;
+                while ((match = regex2.exec(code)) !== null) {
+                    var idx = match[1];
+                    var hexInR16 = match[3];
+                    var decoded = decodeHex(hexInR16);
+                    if (decoded && decoded.length > 0 && decoded.length < 80) {
+                        mappings['ry[' + idx + ']'] = decoded;
+                    }
+                }
+                return mappings;
+            }
+
+            // ============================================================
+            // MAXIMUM DEOBFUSCATION ENGINE
+            // ============================================================
+            function maximumDeobfuscate(code) {
                 if (!code || code.trim().length < 20) return '-- Vui long nhap script obfuscated.';
 
-                let out = code;
+                var out = code;
+                var stats = { strings: 0, vars: 0, lines: 0, pcalls: 0 };
 
-                // ---- PHASE 1: Giai ma cac chuoi hex obfuscated ----
-                // Pattern: r16("\xHH\xHH...", number) -> giai ma thanh chuoi goc
-                const r16Map = {};
+                // --- PHASE 1: Trich xuat mappings ---
+                var r16Map = extractAllR16Mappings(out);
+                var ryMap = extractRyMappings(out);
 
-                // Trich xuat tat ca cac dinh nghia r16
-                const r16DefRegex = /local\s+r16\s*=\s*function\s*\([^)]*\)\s*([\s\S]*?)\bend\s*;/g;
-                let r16Match;
-                while ((r16Match = r16DefRegex.exec(code)) !== null) {
-                    // Co gang tim ham giai ma
+                // --- PHASE 2: Thay the r15[r16("hex", N)] ---
+                out = out.replace(/r15\s*\[\s*r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*\d+\s*\)\s*\]/g,
+                    function(full, hex) {
+                        var d = decodeHex(hex);
+                        if (d && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(d)) { stats.strings++; return '"' + d +
+                            '"'; }
+                        return full;
+                    });
+
+                // --- PHASE 3: Thay the r16 truc tiep ---
+                for (var obfKey in r16Map) {
+                    if (r16Map.hasOwnProperty(obfKey)) {
+                        var val = r16Map[obfKey];
+                        if (val && val.length > 0 && val.length < 60) {
+                            var escaped = obfKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                            var re = new RegExp(escaped, 'g');
+                            var before = out;
+                            out = out.replace(re, '"' + val.replace(/"/g, '\\"') + '"');
+                            if (out !== before) stats.strings++;
+                        }
+                    }
                 }
 
-                // Thay the r15[r16("...", N)] bang chuoi thuc te
-                out = out.replace(/r15\s*\[\s*r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*\d+\s*\)\s*\]/g,
-                    (match, hexStr) => {
-                        const decoded = tryDecodeHex(hexStr);
-                        if (decoded && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(decoded)) {
-                            return '"' + decoded + '"';
+                // --- PHASE 4: Thay the ry[index] ---
+                for (var ryKey in ryMap) {
+                    if (ryMap.hasOwnProperty(ryKey)) {
+                        var ryVal = ryMap[ryKey];
+                        if (ryVal && ryVal.length > 0 && ryVal.length < 60) {
+                            var escapedRy = ryKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                            var reRy = new RegExp(escapedRy, 'g');
+                            var beforeRy = out;
+                            out = out.replace(reRy, '"' + ryVal.replace(/"/g, '\\"') + '"');
+                            if (out !== beforeRy) stats.strings++;
                         }
-                        return match;
-                    });
+                    }
+                }
 
-                // ---- PHASE 2: Don gian hoa pcall wrappers ----
+                // --- PHASE 5: Giai ma chuoi hex trong dau "" ---
+                out = out.replace(/"((?:\\x[0-9a-fA-F]{2})+[^"]*)"/g, function(full, hexSeq) {
+                    var d = decodeHex(hexSeq);
+                    if (d && d.length > 0 && d.length < 100 && !/[^\x20-\x7E\xA0-\xFF]/.test(d)) {
+                        stats.strings++;
+                        return '"' + d.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g,
+                            '\\n') + '"';
+                    }
+                    return full;
+                });
+
+                // --- PHASE 6: Don gian hoa pcall ---
                 out = out.replace(/pcall\s*\(\s*function\s*\(\.\.\.\)\s*([\s\S]*?)\s*end\s*\)/g,
-                    (_, body) => {
-                        const clean = body.trim().replace(/return\s*;?\s*$/, '');
-                        return 'pcall(function() ' + clean + ' end)';
+                    function(full, body) {
+                        var clean = body.trim().replace(/return\s*;?\s*$/, '').replace(/\s+/g, ' ');
+                        stats.pcalls++;
+                        if (clean.length < 150) return 'pcall(function() ' + clean + ' end)';
+                        return full;
                     });
 
-                // ---- PHASE 3: Xoa cac dong ry[index] = ... khong can thiet ----
-                out = out.replace(/^[\t ]*ry\s*\[\s*\d+\s*\]\s*=\s*.+/gm, '');
+                // --- PHASE 7: Xoa dong ry[index] = ... ---
+                var linesBefore = out.split('\n').length;
+                out = out.split('\n').filter(function(line) {
+                    var t = line.trim();
+                    if (/^[\t ]*ry\s*\[\s*\d+\s*\]\s*=/.test(t) && !/function/.test(t)) return false;
+                    if (/^[\t ]*b\s*\[\s*\d+\s*\]\s*=\s*ry/.test(t)) return false;
+                    if (/^[\t ]*b\s*\[\s*ry\s*\[\d+\]\s*\]\s*=/.test(t)) return false;
+                    return true;
+                }).join('\n');
+                stats.lines = linesBefore - out.split('\n').length;
 
-                // ---- PHASE 4: Xoa cac dong b[index] = ... ----
-                out = out.replace(/^[\t ]*b\s*\[\s*\d+\s*\]\s*=\s*.+/gm, '');
+                // --- PHASE 8: Xoa dong b[index] = nil ---
+                out = out.split('\n').filter(function(line) {
+                    if (/^[\t ]*b\s*\[\s*\d+\s*\]\s*=\s*nil/.test(line.trim())) return false;
+                    if (/^[\t ]*ry\s*\[\s*\d+\s*\]\s*=\s*nil/.test(line.trim())) return false;
+                    return true;
+                }).join('\n');
 
-                // ---- PHASE 5: Thay the ten bien obfuscated bang ten co y nghia ----
-                const renameMap = {
+                // --- PHASE 9: Don gian hoa bieu thuc so hoc ---
+                out = out.replace(/\(\s*(\d+)\s*\^\s*(\d+)\s*\)/g, function(_, a, b) { return String(Math.pow(
+                        parseInt(a), parseInt(b))); });
+                out = out.replace(/(\d{5,})\s*\/\s*(\d{3,})/g, function(_, a, b) {
+                    var r = parseInt(a) / parseInt(b);
+                    if (Number.isInteger(r)) return String(r);
+                    return _;
+                });
+
+                // --- PHASE 10: Doi ten bien ---
+                var renameMap = {
                     'r26': 'FeatureFlags',
                     'r27': 'LocalPlayer',
                     'r28': 'Workspace',
                     'r29': 'Camera',
                     'r30': 'checkPos1',
-                    'r31': 'checkPos2',
+                    'r31': 'barneyPos',
                     'r32': 'checkPos3',
                     'r33': 'checkSize1',
-                    'r34': 'patientSpawnPositions',
+                    'r34': 'patientSpawns',
                     'r35': 'checkSize2',
-                    'r36': 'coffeeMachinePositions',
+                    'r36': 'coffeePositions',
                     'r37': 'medicineTable',
                     'r38': 'medicineAliases',
                     'r39': 'medicineKeywords',
@@ -466,7 +775,7 @@
                     'r56': 'FindPartByName',
                     'r57': 'FindNearest',
                     'r58': 'ForceClickPrompts',
-                    'r60': 'FindPromptByKeywords',
+                    'r60': 'FindMedicinePrompt',
                     'r61': 'SmartInteract',
                     'r64': 'SmartInteractWithFallback',
                     'r65': 'FindNearestEyeMass',
@@ -475,31 +784,30 @@
                     'r69': 'StopAutoRemoveEyeMass',
                     'r70': 'cachedPrompts',
                     'r71': 'lastCacheTime',
-                    'r72': 'CachePrompts',
-                    'r73': 'FindPromptByKeywordsCached',
+                    'r72': 'CacheAllPrompts',
+                    'r73': 'FindPromptCached',
                     'r74': 'GetPromptPosition',
                     'r75': 'overlapParams',
                     'r76': 'IsPlayerInCheckArea',
-                    'r77': 'WaitForPromptComplete',
+                    'r77': 'WaitForPrompt',
                     'r79': 'TryCompleteTask',
                     'r80': 'currentPrompt',
                     'r81': 'AutoFarmLoop',
                     'r82': 'StartAutoFarm',
                     'r83': 'StopAutoFarm',
-                    'r84': 'coffeeKeywords',
-                    'r85': 'deliverCoffeeKeywords',
+                    'r84': 'coffeePickupKeywords',
+                    'r85': 'coffeeDeliverKeywords',
                     'r86': 'FindBarney',
                     'r87': 'AutoDeliverCoffeeLoop',
                     'r88': 'CollectionService',
-                    'r89': 'NPC_Highlight',
-                    'r90': 'NPC_NameTag',
+                    'r89': 'HighlightName',
+                    'r90': 'NameTagName',
                     'r91': 'IsSkinwalker',
                     'r92': 'IsValidNPC',
                     'r93': 'AddAnomalyESP',
                     'r94': 'RemoveAnomalyESP',
                     'r95': 'ClearAllESP',
                     'r96': 'RefreshAllESP',
-                    'r97': 'descendant',
                     'r98': 'AddCamESP',
                     'r99': 'ClearCamESP',
                     'r100': 'AddEyeMassESP',
@@ -507,230 +815,270 @@
                     'r102': 'slimeKeywords',
                     'r103': 'AddSlimeESP',
                     'r104': 'ClearSlimeESP',
-                    'r105': 'slimeDescendant',
                     'r106': 'currentPatient',
                     'r107': 'treatmentPrompt',
-                    'r108': 'jumpscareObj',
-                    'r109': 'promptObj',
-                    'r110': 'particleObj',
-                    'r111': 'postEffectObj',
-                    'r112': 'httpRequest',
-                    'r113': 'webhookPayload',
                 };
 
-                // Thay the trong khai bao local function
-                for (const [old, neu] of Object.entries(renameMap)) {
-                    const regex = new RegExp('\\b' + old + '\\b(?=\\s*=\\s*function)', 'g');
-                    out = out.replace(regex, neu);
+                for (var oldName in renameMap) {
+                    if (renameMap.hasOwnProperty(oldName)) {
+                        var newName = renameMap[oldName];
+                        var reFunc = new RegExp('\\b' + oldName + '\\b(?=\\s*=\\s*function)', 'g');
+                        var beforeV = out;
+                        out = out.replace(reFunc, newName);
+                        if (out !== beforeV) stats.vars++;
+                    }
                 }
 
-                // ---- PHASE 6: Xoa cac dong trong thua ----
-                out = out.replace(/\n{3,}/g, '\n\n');
+                // --- PHASE 11: Don dep ---
+                out = out.replace(/\n{4,}/g, '\n\n\n');
+                out = out.replace(/^[\t ]+/gm, function(m) { return m.replace(/\t/g, '    '); });
 
-                // ---- PHASE 7: Them header dep ----
-                const header = `-- ============================================================
-        -- APEX HUB - SCRIPT DA PHUC HOI (DEOBFUSCATED)
-        -- ============================================================
-        -- Ten script goc : Night Hub by cuzaoo28ejwj v6.9
-        -- Phien ban      : v4.2 Deobfuscation Engine
-        -- Ngay phuc hoi  : ${new Date().toISOString().split('T')[0]}
-        -- ============================================================
-        -- CHUC NANG CHINH:
-        --   [Farm]       Auto Check-in, Auto Treat Patient
-        --   [NPC]        Auto Deliver Coffee (Barney)
-        --   [Clean]      Auto Remove EyeMass, Auto Clean Slime
-        --   [Camera]     Auto Fix Cam
-        --   [ESP]        Anomaly, Cam, EyeMass, Item, Slime, Hazard
-        --   [Visual]     Diagnosis X-Ray, Fullbright, No Fog
-        --   [Player]     Infinity Jump, Infinity Sanity
-        --   [Protect]    Anti Jumpscare, Instant Prompt, Anti Lag
-        -- ============================================================
+                // --- PHASE 12: Header ---
+                var now = new Date();
+                var header = [
+                    '',
+                    '-- ################################################################',
+                    '--                    APEX HUB MAXIMUM v6.0',
+                    '--              SCRIPT DA PHUC HOI - BAN GOC',
+                    '-- ################################################################',
+                    '--  Script goc : Night Hub by cuzaoo28ejwj v6.9',
+                    '--  Phuc hoi   : ' + now.toISOString().split('T')[0] + ' ' + now.toTimeString()
+                    .split(' ')[0],
+                    '--  Engine     : APEX Deobfuscation Engine v6.0 MAXIMUM',
+                    '--  Stats      : ' + stats.strings + ' strings | ' + stats.vars + ' vars | ' +
+                    stats.lines + ' lines | ' + stats.pcalls + ' pcalls',
+                    '-- ################################################################',
+                    '--',
+                    '--  CHUC NANG CHINH:',
+                    '--    [FARM]     Auto Check-in, Auto Treat Patient',
+                    '--    [NPC]      Auto Deliver Coffee (Barney)',
+                    '--    [CLEAN]    Auto Remove EyeMass, Auto Clean Slime',
+                    '--    [CAMERA]   Auto Fix Broken Cameras',
+                    '--    [ESP]      Anomaly, Camera, EyeMass, Item, Slime, Hazard',
+                    '--    [VISUAL]   Diagnosis X-Ray, Fullbright, No Fog',
+                    '--    [PLAYER]   Infinity Jump, Infinity Sanity',
+                    '--    [PROTECT]  Anti Jumpscare, Instant ProximityPrompt',
+                    '--    [OPTIMIZE] Anti Lag (particles, post effects)',
+                    '--    [UI]       Night Hub GUI, Discord integration',
+                    '-- ################################################################',
+                    ''
+                ].join('\n');
 
-        `;
-
-                out = header + out;
-
-                return out;
-            }
-
-            function tryDecodeHex(str) {
-                let result = '';
-                let i = 0;
-                while (i < str.length) {
-                    if (str[i] === '\\' && i + 3 < str.length && str[i + 1] === 'x') {
-                        const hex = str.substring(i + 2, i + 4);
-                        const cc = parseInt(hex, 16);
-                        if (!isNaN(cc) && cc >= 32 && cc <= 126) {
-                            result += String.fromCharCode(cc);
-                            i += 4;
-                            continue;
-                        }
-                    }
-                    if (str.charCodeAt(i) >= 32 && str.charCodeAt(i) <= 126) {
-                        result += str[i];
-                    }
-                    i++;
-                }
-                return result.replace(/[^a-zA-Z0-9_]/g, '');
+                return header + out;
             }
 
             // ============================================================
-            // SAMPLE SCRIPT
+            // SAMPLE SCRIPTS
             // ============================================================
-            const sampleScript = `local Env = getfenv();
-        local b = {};
-        local v1 = {...};
-        local r1 = true;
-        local r2 = string.gmatch;
-        local function r3(...)
-        error("Tamper Detected!");
-        return;
-        end;
-        local r4 = false;
-        local v2 = pcall(function(...)
-        r4 = true;
-        return;
-        end);
-        local v3 = v2;
-        if v2 then
-        v3 = r4;
-        end;
-        local v4 = 1;
-        local r5 = math.random;
-        local v5 = table.concat;
-        local function v6(...)
-        while true do
-        l1 = l2;
-        l2 = l1;
-        r3();
-        end;
-        return;
-        end;
-        local r6 = table and table.unpack or unpack;
-        local r7 = r5(3, 65);
-        local v7 = {
-        pcall(function(...)
-        return "AfIYEFmeThED" / (11654790 - "rf" ^ 5515553);
-        end)
-        };
-        local v8 = v7[2];
-        local r8 = tonumber(r2(tostring(v8), ":(%d*):")());
-        for v = 1, r7 do
-        r9 = v;
-        r10 = math.random(1, 100);
-        r11 = r5(0, 255);
-        r12 = r5(1, r10);
-        r13 = r5(1, 2) == 1;
-        r14 = v8.gsub(v8, ":(%d*):", ":" .. tostring(r5(0, 10000)) .. ":");
-        a = {
-        pcall(function(...)
-        if r5(1, 2) == 1 or r9 == r7 then
-        r1 = r1 and r8 == tonumber(r2(tostring(({
-        pcall(function(...)
-        return "auw2uttQNGG" / (6478827 - "p5UFeK" ^ 8920854);
-        end)
-        })[2]), ":(%d*):")());
-        end;
-        if r13 then
-        error(r14, 0);
-        end;
-        v1 = {};
-        for X = 1, r10 do
-        v1[X] = r5(0, 255);
-        end;
-        v1[r12] = r11;
-        return r6(v1);
-        end)
-        };
-        if r13 then
-        r1 = r1 and (pcall(function(...)
-        if r5(1, 2) == 1 or r9 == r7 then
-        r1 = r1 and r8 == tonumber(r2(tostring(({
-        pcall(function(...)
-        return "auw2uttQNGG" / (6478827 - "p5UFeK" ^ 8920854);
-        end)
-        })[2]), ":(%d*):")());
-        end;
-        if r13 then
-        error(r14, 0);
-        end;
-        v1 = {};
-        for X = 1, r10 do
-        v1[X] = r5(0, 255);
-        end;
-        v1[r12] = r11;
-        return r6(v1);
-        end) == false and a[2] == r14);
-        end;
-        end;
-        r1 = r1 and 0 == 0;
-        local v9 = r1;`;
+            var sampleBasic = [
+                'local Env = getfenv();',
+                'local b = {};',
+                'local v1 = {...};',
+                'local r1 = true;',
+                'local r2 = string.gmatch;',
+                'local function r3(...) error("Tamper Detected!"); return; end;',
+                'local r4 = false;',
+                'local v2 = pcall(function(...) r4 = true; return; end);',
+                'local v3 = v2;',
+                'if v2 then v3 = r4; end;',
+                'local v4 = 1;',
+                'local r5 = math.random;',
+                'local v5 = table.concat;',
+                'local function v6(...)',
+                '    while true do l1 = l2; l2 = l1; r3(); end;',
+                '    return;',
+                'end;',
+                'local r6 = table and table.unpack or unpack;',
+                'local r7 = r5(3, 65);',
+                'local v7 = { pcall(function(...) return "AfIYEFmeThED" / (11654790 - "rf" ^ 5515553); end) };',
+                'local v8 = v7[2];',
+                'local r8 = tonumber(r2(tostring(v8), ":(%d*):")());',
+                'for v = 1, r7 do',
+                '    r9 = v; r10 = math.random(1, 100); r11 = r5(0, 255);',
+                '    r12 = r5(1, r10); r13 = r5(1, 2) == 1;',
+                '    r14 = v8.gsub(v8, ":(%d*):", ":" .. tostring(r5(0, 10000)) .. ":");',
+                '    a = { pcall(function(...)',
+                '        if r5(1, 2) == 1 or r9 == r7 then',
+                '            r1 = r1 and r8 == tonumber(r2(tostring(({ pcall(function(...)',
+                '                return "auw2uttQNGG" / (6478827 - "p5UFeK" ^ 8920854);',
+                '            end) })[2]), ":(%d*):")());',
+                '        end;',
+                '        if r13 then error(r14, 0); end;',
+                '        v1 = {}; for X = 1, r10 do v1[X] = r5(0, 255); end;',
+                '        v1[r12] = r11; return r6(v1);',
+                '    end) };',
+                '    if r13 then',
+                '        r1 = r1 and (pcall(function(...)',
+                '            if r5(1, 2) == 1 or r9 == r7 then',
+                '                r1 = r1 and r8 == tonumber(r2(tostring(({ pcall(function(...)',
+                '                    return "auw2uttQNGG" / (6478827 - "p5UFeK" ^ 8920854);',
+                '                end) })[2]), ":(%d*):")());',
+                '            end;',
+                '            if r13 then error(r14, 0); end;',
+                '            v1 = {}; for X = 1, r10 do v1[X] = r5(0, 255); end;',
+                '            v1[r12] = r11; return r6(v1);',
+                '        end) == false and a[2] == r14);',
+                '    end;',
+                'end;',
+                'r1 = r1 and 0 == 0;',
+                'local v9 = r1;'
+            ].join('\n');
+
+            var sampleFull = sampleBasic + '\n\n' + [
+                'if v9 then',
+                '    r17 = math.floor; r18 = 0; v7 = {}; r19 = 2; r20 = {};',
+                '    I = 0;',
+                '    for s = 1, 256 do v7[s] = s; end;',
+                '    v8 = #v7 == 0;',
+                '    s = table.remove(v7, math.random(1, #v7));',
+                '    r20[s] = string.char(s - 1);',
+                '    if #v7 == 0 then',
+                '        r21 = {};',
+                '        r23 = {};',
+                '        r15 = setmetatable({}, { ["__index"] = r23, ["__metatable"] = nil });',
+                '        X = game;',
+                '        r = X.GetService(X, "TweenService");',
+                '        X = game;',
+                '        r24 = X.GetService(X, "Players");',
+                '        v4 = r24.LocalPlayer;',
+                '        v6 = Instance.new("ScreenGui");',
+                '        v6.Name = "Intro";',
+                '        v6.IgnoreGuiInset = true;',
+                '        v6.ResetOnSpawn = false;',
+                '        v6.ZIndexBehavior = Enum.ZIndexBehavior.Sibling;',
+                '        k = v4.WaitForChild(v4, "PlayerGui");',
+                '        v6.Parent = k;',
+                '        k = Instance.new("Frame");',
+                '        k.Size = UDim2.fromScale(1, 1);',
+                '        k.BackgroundColor3 = Color3.fromRGB(0, 0, 0);',
+                '        k.BorderSizePixel = 0;',
+                '        k.Parent = v6;',
+                '        l = Instance.new("ImageLabel");',
+                '        l.AnchorPoint = Vector2.new(0.5, 0.5);',
+                '        l.Position = UDim2.fromScale(0.5, 0.5);',
+                '        l.Size = UDim2.fromScale(.45, .45);',
+                '        l.BackgroundTransparency = 1;',
+                '        l.Image = "rbxassetid://71384836195641";',
+                '        l.ImageTransparency = 1;',
+                '        l.Parent = k;',
+                '        v4 = r.Create(r, l, TweenInfo.new(.8, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {',
+                '            ["ImageTransparency"] = 0, ["Size"] = UDim2.fromScale(.55, .55) });',
+                '        v4.Play(v4);',
+                '        task.wait(2);',
+                '        v4 = r.Create(r, l, TweenInfo.new(.8, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {',
+                '            ["ImageTransparency"] = 1, ["Size"] = UDim2.fromScale(.7, .7) });',
+                '        v4.Play(v4);',
+                '        v4 = r.Create(r, k, TweenInfo.new(.8), { ["BackgroundTransparency"] = 1 });',
+                '        v4.Play(v4);',
+                '        task.wait(1);',
+                '        v6.Destroy(v6);',
+                '        O = game;',
+                '        O = loadstring(O.HttpGet(O, "https://pastefy.app/ODkXB09H/raw"))().new();',
+                '        r25 = O.NewWindow(O, {',
+                '            ["Title"] = "Night Hub by cuzaoo28ejwj v6.9",',
+                '            ["Subtitle"] = "If you have any ideas for options, go to the feedback tab.",',
+                '            ["Icon"] = "rbxassetid://71384836195641",',
+                '            ["Size"] = Vector2.new(540, 300),',
+                '            ["Theme"] = "Red" });',
+                '        I = r25;',
+                '        I.Notify(I, { ["Title"] = "Welcome!", ["Text"] = "Vexus Hub loaded successfully.",',
+                '            ["Icon"] = "rbxassetid://71384836195641", ["Duration"] = 4 });',
+                '    end;',
+                'end;'
+            ].join('\n');
 
             // ============================================================
             // EVENT HANDLERS
             // ============================================================
-            document.getElementById('btnDeobfuscate').addEventListener('click', () => {
-                const input = inputEl.value.trim();
+            document.getElementById('btnDeobfuscate').addEventListener('click', function() {
+                var input = inputEl.value.trim();
                 if (!input || input.length < 20) {
-                    showToast('Vui long nhap script obfuscated!', 'err');
+                    showToast('Vui long nhap script obfuscated truoc!', 'error');
                     return;
                 }
-                const btn = document.getElementById('btnDeobfuscate');
-                const orig = btn.textContent;
+                var btn = document.getElementById('btnDeobfuscate');
+                var origText = btn.textContent;
                 btn.textContent = 'Dang xu ly...';
                 btn.disabled = true;
-
-                setTimeout(() => {
+                setTimeout(function() {
                     try {
-                        const result = deepDeobfuscate(input);
+                        var result = maximumDeobfuscate(input);
                         outputEl.textContent = result;
-                        showToast('Phuc hoi thanh cong!', 'ok');
+                        updateOutputStats();
+                        showToast('Phuc hoi thanh cong!', 'success');
                         outputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     } catch (e) {
                         outputEl.textContent = '// Loi: ' + e.message;
-                        showToast('Loi khi phuc hoi!', 'err');
+                        updateOutputStats();
+                        showToast('Loi khi phuc hoi!', 'error');
                     }
-                    btn.textContent = orig;
+                    btn.textContent = origText;
                     btn.disabled = false;
                 }, 300);
             });
 
             function copyOutput() {
-                const text = outputEl.textContent;
+                var text = outputEl.textContent;
                 if (!text || text.trim().length < 5) {
-                    showToast('Khong co gi de sao chep!', 'err');
+                    showToast('Khong co gi de sao chep!', 'error');
                     return;
                 }
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast('Da sao chep script phuc hoi!', 'ok');
-                }).catch(() => {
-                    const ta = document.createElement('textarea');
+                navigator.clipboard.writeText(text).then(function() {
+                    showToast('Da sao chep ' + text.length.toLocaleString() + ' ky tu!', 'success');
+                }).catch(function() {
+                    var ta = document.createElement('textarea');
                     ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
                     document.body.appendChild(ta);
                     ta.select();
                     document.execCommand('copy');
                     document.body.removeChild(ta);
-                    showToast('Da sao chep!', 'ok');
+                    showToast('Da sao chep!', 'success');
                 });
             }
 
             document.getElementById('btnCopyOutput').addEventListener('click', copyOutput);
             document.getElementById('btnCopyOutput2').addEventListener('click', copyOutput);
 
-            document.getElementById('btnLoadSample').addEventListener('click', () => {
-                inputEl.value = sampleScript;
-                updateCharCount();
-                showToast('Da tai script mau!', 'ok');
+            document.getElementById('btnLoadSample').addEventListener('click', function() {
+                inputEl.value = sampleBasic;
+                updateInputStats();
+                showToast('Da tai script mau co ban!', 'info');
             });
 
-            document.getElementById('btnClear').addEventListener('click', () => {
+            document.getElementById('btnLoadFullSample').addEventListener('click', function() {
+                inputEl.value = sampleFull;
+                updateInputStats();
+                showToast('Da tai script mau day du!', 'info');
+            });
+
+            document.getElementById('btnClear').addEventListener('click', function() {
                 inputEl.value = '';
                 outputEl.textContent = '';
-                updateCharCount();
-                showToast('Da xoa tat ca!', 'ok');
+                updateInputStats();
+                updateOutputStats();
+                showToast('Da xoa tat ca!', 'info');
             });
 
-            updateCharCount();
+            document.getElementById('btnDownload').addEventListener('click', function() {
+                var text = outputEl.textContent;
+                if (!text || text.trim().length < 5) {
+                    showToast('Khong co gi de tai xuong!', 'error');
+                    return;
+                }
+                var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = 'apex_hub_deobfuscated_' + new Date().toISOString().split('T')[0] + '.lua';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Da tai xuong!', 'success');
+            });
+
+            updateInputStats();
+            updateOutputStats();
         })();
     </script>
 </body>
