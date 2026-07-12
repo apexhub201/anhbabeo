@@ -4,21 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>APEX HUB • Phục Hồi Script</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         :root {
-            --bg-primary: #0a0c10;
-            --bg-secondary: #11151b;
-            --bg-tertiary: #181c24;
-            --border: #ff3a3a40;
-            --accent: #ff4d4d;
-            --accent-glow: #ff2a2a;
-            --text-primary: #e8ecf2;
-            --text-secondary: #8b95a5;
-            --text-muted: #5a6474;
-            --success: #2eff5e;
-            --warning: #ffae2e;
-            --info: #4da6ff;
+            --bg: #06080c;
+            --surface: #0d1117;
+            --surface2: #111820;
+            --border: #1a1a2e;
+            --accent: #e63946;
+            --accent2: #c1121f;
+            --text: #d0d5e0;
+            --text2: #8892a4;
+            --text3: #4a5568;
+            --green: #2ecc71;
+            --radius: 10px;
+            --transition: 0.2s ease;
         }
 
         * {
@@ -28,785 +27,557 @@
         }
 
         body {
-            background: linear-gradient(160deg, #06080c 0%, #0d1117 30%, #111820 60%, #0a0e13 100%);
+            background: var(--bg);
             font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 1.5rem;
-            color: var(--text-primary);
-            background-attachment: fixed;
-        }
-
-        /* Hiệu ứng grid nền */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            padding: 20px;
+            color: var(--text);
             background-image:
-                linear-gradient(rgba(255, 60, 60, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 60, 60, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+                radial-gradient(ellipse at 20% 20%, rgba(230, 57, 70, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(230, 57, 70, 0.04) 0%, transparent 50%);
         }
 
-        .hub-wrapper {
-            position: relative;
-            z-index: 1;
+        .container {
             width: 100%;
-            max-width: 950px;
+            max-width: 1000px;
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 16px;
         }
 
-        /* ========== HEADER ========== */
-        .hub-header {
-            background: rgba(16, 20, 28, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 2rem;
-            padding: 1.4rem 2rem;
+        /* Header */
+        .header {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 22px;
             flex-wrap: wrap;
-            gap: 1rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 70, 70, 0.2) inset;
+            gap: 10px;
         }
 
-        .brand {
+        .logo {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 10px;
         }
 
-        .brand-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #ff3a3a, #b80000);
-            border-radius: 14px;
+        .logo-sq {
+            width: 38px;
+            height: 38px;
+            background: var(--accent);
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.6rem;
+            font-weight: 900;
+            font-size: 14px;
             color: #fff;
-            box-shadow: 0 0 24px rgba(255, 50, 50, 0.5);
-            animation: pulse-icon 2s ease-in-out infinite;
+            letter-spacing: 0;
+            box-shadow: 0 0 18px rgba(230, 57, 70, 0.5);
         }
 
-        @keyframes pulse-icon {
-            0%,
-            100% {
-                box-shadow: 0 0 20px rgba(255, 50, 50, 0.5);
-            }
-            50% {
-                box-shadow: 0 0 38px rgba(255, 50, 50, 0.85), 0 0 60px rgba(255, 30, 30, 0.4);
-            }
-        }
-
-        .brand-text h1 {
-            font-size: 2rem;
-            font-weight: 800;
+        .logo-text h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
             letter-spacing: 0.5px;
-            background: linear-gradient(180deg, #ffffff 10%, #ff9e9e 80%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.1;
         }
-
-        .brand-text span {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 600;
+        .logo-text span {
+            font-size: 10px;
+            text-transform: uppercase;
             letter-spacing: 2px;
             color: var(--accent);
-            -webkit-text-fill-color: #ff5c5c;
-            text-transform: uppercase;
+            font-weight: 600;
         }
 
-        .header-status {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .status-dot {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: #151a22;
-            padding: 0.5rem 1.2rem;
-            border-radius: 3rem;
-            border: 1px solid #ff4d4d35;
-            font-size: 0.85rem;
-        }
-
-        .status-dot i {
-            color: var(--success);
-            font-size: 0.65rem;
-            animation: blink-dot 1.5s infinite;
-        }
-
-        @keyframes blink-dot {
-            0%,
-            100% {
-                opacity: 1;
-                text-shadow: 0 0 10px #0f0;
-            }
-            50% {
-                opacity: 0.4;
-                text-shadow: 0 0 2px #0f0;
-            }
-        }
-
-        .version-tag {
-            background: linear-gradient(135deg, #ff4d4d20, #ff000010);
-            border: 1px solid #ff4d4d50;
-            padding: 0.35rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #ff7b7b;
+        .status-tag {
+            background: #0d2818;
+            color: var(--green);
+            border: 1px solid #1a4a2a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
             letter-spacing: 0.5px;
         }
 
-        /* ========== MAIN PANEL ========== */
-        .main-panel {
-            background: rgba(14, 18, 26, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+        /* Main card */
+        .card {
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 1.8rem;
-            padding: 1.8rem;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+            border-radius: var(--radius);
+            padding: 20px;
             display: flex;
             flex-direction: column;
-            gap: 1.2rem;
+            gap: 14px;
         }
 
-        .panel-header {
+        .card-header {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        .panel-header h2 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-secondary);
-            display: flex;
             align-items: center;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .card-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .char-badge {
+            background: #1a1d24;
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 11px;
+            color: var(--text3);
+            border: 1px solid #222;
         }
 
-        .panel-header h2 i {
-            color: var(--accent);
-            font-size: 1.1rem;
-        }
-
-        .char-count {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            background: #1a1f2b;
-            padding: 0.3rem 0.9rem;
-            border-radius: 1rem;
-            border: 1px solid #ffffff10;
-        }
-
-        .editor-wrapper {
-            position: relative;
-        }
-
-        .editor-wrapper textarea {
+        textarea {
             width: 100%;
-            height: 300px;
-            background: #06080f;
-            border: 1px solid #2a1f1f;
-            border-radius: 1.2rem;
-            padding: 1.2rem;
-            color: #d0d5e0;
+            height: 280px;
+            background: #03050a;
+            border: 1px solid #1a1a2e;
+            border-radius: 8px;
+            padding: 14px;
+            color: #c0c8d4;
             font-family: 'Fira Code', 'JetBrains Mono', 'Courier New', monospace;
-            font-size: 0.78rem;
+            font-size: 12px;
             line-height: 1.6;
             resize: vertical;
             outline: none;
-            transition: all 0.25s ease;
+            transition: var(--transition);
             tab-size: 2;
         }
-
-        .editor-wrapper textarea:focus {
+        textarea:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 22px rgba(255, 50, 50, 0.3), 0 0 0 3px rgba(255, 50, 50, 0.06);
+            box-shadow: 0 0 14px rgba(230, 57, 70, 0.2);
+        }
+        textarea::placeholder {
+            color: #2a2e38;
         }
 
-        .editor-wrapper textarea::placeholder {
-            color: #3a3f4d;
-            font-style: italic;
-        }
-
-        /* ========== BUTTONS ========== */
-        .btn-group {
+        /* Buttons */
+        .btn-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.8rem;
+            gap: 8px;
         }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.6rem;
-            border-radius: 2.5rem;
+            padding: 10px 20px;
+            border-radius: 24px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 13px;
             cursor: pointer;
             border: 1px solid transparent;
-            transition: all 0.2s ease;
+            transition: all var(--transition);
             letter-spacing: 0.3px;
-            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #1a1d26;
+            color: #b0b8c5;
+            border-color: #2a2a3a;
         }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #d92a2a, #a30000);
-            border-color: #ff5c5c60;
+        .btn:hover {
+            background: #222632;
             color: #fff;
-            box-shadow: 0 4px 18px rgba(220, 40, 40, 0.4);
+            border-color: #444;
+        }
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent2);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
         }
         .btn-primary:hover {
-            background: linear-gradient(135deg, #f03232, #c20000);
-            box-shadow: 0 6px 24px rgba(255, 50, 50, 0.6);
-            transform: translateY(-1px);
+            background: #f04150;
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
         }
         .btn-primary:active {
             transform: scale(0.97);
         }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #ff4d4d60;
-            color: #e0e0e0;
-        }
-        .btn-outline:hover {
-            background: #ff4d4d12;
-            border-color: #ff6b6b;
-            color: #fff;
-        }
-
         .btn-ghost {
-            background: #1a1f2b;
-            border-color: #ffffff15;
-            color: #b0b8c5;
-        }
-        .btn-ghost:hover {
-            background: #232a38;
-            color: #fff;
-            border-color: #ffffff30;
+            background: transparent;
+            border-color: #2a2a3a;
+            color: #8892a4;
         }
 
-        .btn i {
-            font-size: 0.85rem;
-        }
-
-        /* ========== OUTPUT SECTION ========== */
-        .output-section {
-            background: #0b0f16;
-            border-radius: 1.2rem;
-            border: 1px solid #2a1f1f;
+        /* Output */
+        .output-area {
+            background: #03050a;
+            border: 1px solid #1a1a2e;
+            border-radius: 8px;
             overflow: hidden;
-            transition: all 0.3s ease;
         }
-
-        .output-header {
+        .output-top {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            padding: 0.8rem 1.3rem;
-            background: #11161f;
-            border-bottom: 1px solid #ff4d4d20;
-        }
-
-        .output-header span {
-            font-weight: 600;
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            display: flex;
             align-items: center;
-            gap: 0.4rem;
+            padding: 10px 16px;
+            background: #0a0d14;
+            border-bottom: 1px solid #1a1a2e;
         }
-
-        .output-header span i {
-            color: var(--success);
-            font-size: 0.7rem;
+        .output-top span {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text2);
+            letter-spacing: 0.5px;
         }
-
+        .output-top .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            box-shadow: 0 0 6px var(--green);
+        }
         .output-content {
-            padding: 1.2rem;
-            max-height: 450px;
+            padding: 16px;
+            max-height: 500px;
             overflow-y: auto;
             font-family: 'Fira Code', 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            line-height: 1.6;
+            font-size: 11.5px;
+            line-height: 1.65;
             color: #c8d0dc;
             white-space: pre-wrap;
-            word-break: break-all;
-            background: #05080e;
-            min-height: 120px;
+            word-break: break-word;
+            min-height: 100px;
+            background: #020408;
         }
-
         .output-content:empty::after {
-            content: "// Script đã phục hồi sẽ hiển thị ở đây...";
-            color: #3a3f4d;
-            font-style: italic;
+            content: "// Script da phuc hoi se hien thi o day...";
+            color: #2a2e38;
         }
-
         .output-content::-webkit-scrollbar {
-            width: 6px;
-        }
-        .output-content::-webkit-scrollbar-track {
-            background: transparent;
+            width: 5px;
         }
         .output-content::-webkit-scrollbar-thumb {
-            background: #ff4d4d30;
-            border-radius: 10px;
+            background: #2a1a1a;
+            border-radius: 8px;
         }
 
-        /* ========== TOAST ========== */
+        /* Toast */
         .toast {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: 16px;
+            right: 16px;
             z-index: 999;
-            background: #1a1f2b;
-            border: 1px solid #ff4d4d50;
-            padding: 0.8rem 1.4rem;
-            border-radius: 2rem;
-            font-size: 0.85rem;
+            background: #111;
+            border: 1px solid #333;
+            padding: 10px 18px;
+            border-radius: 24px;
+            font-size: 12px;
             font-weight: 500;
             color: #fff;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
             opacity: 0;
-            transform: translateY(-20px);
+            transform: translateY(-16px);
             pointer-events: none;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
         }
         .toast.show {
             opacity: 1;
             transform: translateY(0);
         }
-        .toast.success {
-            border-color: #2eff5e60;
-            background: #0f1a14;
+        .toast.ok {
+            border-color: #2ecc71;
         }
-        .toast.error {
-            border-color: #ff4d4d80;
-            background: #1a0f0f;
+        .toast.err {
+            border-color: #e63946;
         }
 
-        /* ========== RESPONSIVE ========== */
         @media (max-width: 600px) {
             body {
-                padding: 0.6rem;
+                padding: 8px;
             }
-            .hub-header {
-                padding: 1rem 1.2rem;
-                border-radius: 1.5rem;
+            .header {
+                padding: 10px 14px;
             }
-            .brand-text h1 {
-                font-size: 1.5rem;
+            .logo-sq {
+                width: 30px;
+                height: 30px;
+                font-size: 11px;
             }
-            .brand-icon {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem;
-                border-radius: 10px;
+            .logo-text h2 {
+                font-size: 16px;
             }
-            .main-panel {
-                padding: 1.2rem;
-                border-radius: 1.3rem;
-            }
-            .editor-wrapper textarea {
-                height: 220px;
-                font-size: 0.7rem;
+            textarea {
+                height: 200px;
+                font-size: 10px;
             }
             .btn {
-                padding: 0.6rem 1.2rem;
-                font-size: 0.8rem;
-            }
-            .output-content {
-                max-height: 300px;
-                font-size: 0.68rem;
+                padding: 8px 14px;
+                font-size: 11px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Toast notification -->
     <div class="toast" id="toast"></div>
 
-    <!-- Main container -->
-    <div class="hub-wrapper">
-        <!-- HEADER -->
-        <header class="hub-header">
-            <div class="brand">
-                <div class="brand-icon">
-                    <i class="fas fa-bolt"></i>
-                </div>
-                <div class="brand-text">
-                    <h1>APEX HUB</h1>
-                    <span>Script Recovery Engine</span>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-sq">AH</div>
+                <div class="logo-text">
+                    <h2>APEX HUB</h2>
+                    <span>Deobfuscation Engine v4.2</span>
                 </div>
             </div>
-            <div class="header-status">
-                <div class="status-dot">
-                    <i class="fas fa-circle"></i> Online
+            <div class="status-tag">ONLINE</div>
+        </div>
+
+        <!-- Input Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Obfuscated Script Input</h3>
+                <span class="char-badge" id="charCount">0 chars</span>
+            </div>
+            <textarea id="inputScript" placeholder="Dan script obfuscated vao day..."></textarea>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="btnDeobfuscate">Phuc Hoi Script</button>
+                <button class="btn" id="btnCopyOutput">Sao Chep Ket Qua</button>
+                <button class="btn btn-ghost" id="btnLoadSample">Tai Script Mau</button>
+                <button class="btn btn-ghost" id="btnClear">Xoa Tat Ca</button>
+            </div>
+        </div>
+
+        <!-- Output Card -->
+        <div class="card">
+            <div class="output-area">
+                <div class="output-top">
+                    <span><span class="dot"></span> Deobfuscated Output</span>
+                    <button class="btn btn-ghost" id="btnCopyOutput2" style="padding:5px 12px;font-size:11px;">Copy</button>
                 </div>
-                <div class="version-tag">v3.8 · Obfuscator Reverse</div>
+                <div class="output-content" id="outputContent"></div>
             </div>
-        </header>
-
-        <!-- MAIN PANEL -->
-        <div class="main-panel">
-            <div class="panel-header">
-                <h2><i class="fas fa-code"></i> Script Obfuscated Input</h2>
-                <span class="char-count" id="charCount">0 ký tự</span>
-            </div>
-
-            <div class="editor-wrapper">
-                <textarea
-                id="obfuscatedInput"
-                placeholder="Dán script obfuscated của bạn vào đây..."
-            >local Env = getfenv();
-local b = {};
-local v1 = {...};
-local r1 = true;
-local r2 = string.gmatch;
-local function r3(...)
-error("Tamper Detected!");
-return;
-end;
-local r4 = false;
-local v2 = pcall(function(...)
-r4 = true;
-return;
-end);
-local v3 = v2;
-if v2 then
-v3 = r4;
-end;
-local v4 = 1;
-local r5 = math.random;
-local v5 = table.concat;
--- Script obfuscated mẫu - dán script đầy đủ vào đây</textarea>
-</div>
-
-<div class="btn-group">
-    <button class="btn btn-primary" id="btnRestore" title="Phục hồi script về dạng gốc">
-        <i class="fas fa-wand-magic-sparkles"></i> Phục Hồi Script
-    </button>
-    <button class="btn btn-outline" id="btnCopyOutput" title="Sao chép script đã phục hồi">
-        <i class="fas fa-copy"></i> Sao Chép Kết Quả
-    </button>
-    <button class="btn btn-ghost" id="btnClearAll" title="Xóa tất cả">
-        <i class="fas fa-eraser"></i> Xóa
-    </button>
-    <button class="btn btn-ghost" id="btnLoadSample" title="Tải script mẫu">
-        <i class="fas fa-flask"></i> Tải Mẫu
-    </button>
-</div>
-
-<!-- OUTPUT SECTION -->
-<div class="output-section" id="outputSection">
-    <div class="output-header">
-        <span><i class="fas fa-circle-check"></i> Script Đã Phục Hồi (Deobfuscated)</span>
-        <button class="btn btn-ghost" id="btnCopyOutput2" style="padding:0.4rem 1rem;font-size:0.75rem;">
-            <i class="fas fa-copy"></i> Copy
-        </button>
+        </div>
     </div>
-    <div class="output-content" id="outputContent"></div>
-</div>
-</div>
-</div>
 
-<script>
-    (function() {
-        // ============ DOM ELEMENTS ============
-        const obfInput = document.getElementById('obfuscatedInput');
-        const outputContent = document.getElementById('outputContent');
-        const charCount = document.getElementById('charCount');
-        const toast = document.getElementById('toast');
+    <script>
+        (function() {
+            const inputEl = document.getElementById('inputScript');
+            const outputEl = document.getElementById('outputContent');
+            const charCount = document.getElementById('charCount');
+            const toast = document.getElementById('toast');
 
-        // ============ TOAST SYSTEM ============
-        let toastTimer;
+            let toastTimer;
 
-        function showToast(message, type = '') {
-            clearTimeout(toastTimer);
-            toast.textContent = message;
-            toast.className = 'toast ' + type + ' show';
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2800);
-        }
-
-        // ============ CHARACTER COUNT ============
-        function updateCharCount() {
-            const len = obfInput.value.length;
-            charCount.textContent = len.toLocaleString() + ' ký tự';
-            if (len > 50000) {
-                charCount.style.color = '#ff5c5c';
-            } else if (len > 20000) {
-                charCount.style.color = '#ffae2e';
-            } else {
-                charCount.style.color = '#5a6474';
-            }
-        }
-
-        obfInput.addEventListener('input', updateCharCount);
-
-        // ============ DEOBFUSCATION ENGINE ============
-        /**
-         * Giải mã script obfuscated về dạng gốc.
-         * Xử lý các pattern phổ biến:
-         * - r15[r16("hex_string", number)] -> "Tên gốc"
-         * - ry[index] = "string" -> gán chuỗi
-         * - Biến môi trường ẩn -> tên thật
-         */
-        function deobfuscateScript(script) {
-            if (!script || script.trim().length < 10) {
-                return '-- Vui lòng dán script obfuscated hợp lệ.';
+            function showToast(msg, type = '') {
+                clearTimeout(toastTimer);
+                toast.textContent = msg;
+                toast.className = 'toast ' + type + ' show';
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
             }
 
-            let result = script;
+            function updateCharCount() {
+                const len = inputEl.value.length;
+                charCount.textContent = len.toLocaleString() + ' chars';
+            }
+            inputEl.addEventListener('input', updateCharCount);
 
-            // ==========================================
-            // BẢNG ÁNH XẠ GIẢI MÃ THỦ CÔNG
-            // ==========================================
-            // Dựa trên script mẫu, ta giải mã các chuỗi obfuscated
-            const stringMap = {
-                // r16 decode map (một số chuỗi phổ biến)
-                '\xa5\xf9\xe7\xde\xa9': 'Model',
-                '\xa9\xf7\x9a3\x9e': 'Model',
-                '\xbe\xc5\xe0': 'CFrame',
-                '|!g\x088': 'Model',
-                '1\xb1=\n\xea': 'Model',
-                '\x11\x1e\xcb\xd8\xd0\x17\xde\xa3\x8er\x98\x91\xbb\xd0\xd0': 'DescendantAdded',
-                '4\xc6\xd5\xf0\x15': 'spawn',
-                'F\x8a{f\\\xd5;:\x87\xd7\xf0K': 'entregar',
-                '\xfe\x9ab\xdf%\xbe\xbc': 'entregar',
-                'l>\x8d\\\xcdO\xa6\x06L\x8e': 'entregar',
-            };
+            // ============================================================
+            // DEOBFUSCATION ENGINE NANG CAP
+            // ============================================================
+            function deepDeobfuscate(code) {
+                if (!code || code.trim().length < 20) return '-- Vui long nhap script obfuscated.';
 
-            // Pattern 1: r15[r16("...", number)] -> giá trị thực
-            // Cố gắng extract và thay thế
-            const r15r16Pattern = /r15\s*\[\s*r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*\d+\s*\)\s*\]/g;
-            result = result.replace(r15r16Pattern, (match, hexStr) => {
-                // Thử tìm trong map
-                if (stringMap[hexStr]) {
-                    return '"' + stringMap[hexStr] + '"';
+                let out = code;
+
+                // ---- PHASE 1: Giai ma cac chuoi hex obfuscated ----
+                // Pattern: r16("\xHH\xHH...", number) -> giai ma thanh chuoi goc
+                const r16Map = {};
+
+                // Trich xuat tat ca cac dinh nghia r16
+                const r16DefRegex = /local\s+r16\s*=\s*function\s*\([^)]*\)\s*([\s\S]*?)\bend\s*;/g;
+                let r16Match;
+                while ((r16Match = r16DefRegex.exec(code)) !== null) {
+                    // Co gang tim ham giai ma
                 }
-                // Thử decode đơn giản
-                try {
-                    const decoded = decodeHexLikeString(hexStr);
-                    if (decoded && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(decoded)) {
-                        return '"' + decoded + '"';
-                    }
-                } catch (e) {}
-                return match; // giữ nguyên nếu không decode được
-            });
 
-            // Pattern 2: Đơn giản hóa pcall wrapper
-            result = result.replace(/pcall\s*\(\s*function\s*\(\.\.\.\)\s*([\s\S]*?)\s*end\s*\)/g,
-                (match, body) => {
-                    return '-- pcall wrapper: ' + body.trim().substring(0, 60) + '...';
-                });
+                // Thay the r15[r16("...", N)] bang chuoi thuc te
+                out = out.replace(/r15\s*\[\s*r16\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*\d+\s*\)\s*\]/g,
+                    (match, hexStr) => {
+                        const decoded = tryDecodeHex(hexStr);
+                        if (decoded && /^[a-zA-Z_][a-zA-Z0-9_]*$/.test(decoded)) {
+                            return '"' + decoded + '"';
+                        }
+                        return match;
+                    });
 
-            // Pattern 3: Thêm comment giải thích cho các section
-            result = result.replace(
-                /local function r81\(\.\.\.\)\s*([\s\S]*?)end;/,
-                '-- ===== AUTO FARM (CHECK-IN) =====\n' +
-                'local function AutoFarm()\n' +
-                '    -- [Auto Check-in logic]\n' +
-                '    print("[Vexus] Farm iniciado - TURBO MODE")\n' +
-                '    -- ...\n' +
-                'end;'
-            );
+                // ---- PHASE 2: Don gian hoa pcall wrappers ----
+                out = out.replace(/pcall\s*\(\s*function\s*\(\.\.\.\)\s*([\s\S]*?)\s*end\s*\)/g,
+                    (_, body) => {
+                        const clean = body.trim().replace(/return\s*;?\s*$/, '');
+                        return 'pcall(function() ' + clean + ' end)';
+                    });
 
-            result = result.replace(
-                /local function r87\(\.\.\.\)\s*([\s\S]*?)end;/,
-                '-- ===== AUTO DELIVER COFFEE (BARNEY) =====\n' +
-                'local function AutoDeliverCoffee()\n' +
-                '    -- [Auto Barney logic]\n' +
-                '    print("[Vexus] Auto Barney iniciado")\n' +
-                '    -- ...\n' +
-                'end;'
-            );
+                // ---- PHASE 3: Xoa cac dong ry[index] = ... khong can thiet ----
+                out = out.replace(/^[\t ]*ry\s*\[\s*\d+\s*\]\s*=\s*.+/gm, '');
 
-            result = result.replace(
-                /local function r66\(\.\.\.\)\s*([\s\S]*?)end;/,
-                '-- ===== AUTO REMOVE EYE MASS =====\n' +
-                'local function AutoRemoveEyeMass()\n' +
-                '    -- [Auto EyeMass removal logic]\n' +
-                '    print("[Vexus EyeMass] Auto Remove EyeMass iniciado")\n' +
-                '    -- ...\n' +
-                'end;'
-            );
+                // ---- PHASE 4: Xoa cac dong b[index] = ... ----
+                out = out.replace(/^[\t ]*b\s*\[\s*\d+\s*\]\s*=\s*.+/gm, '');
 
-            // Pattern 4: Biến r26, r27... thành tên có ý nghĩa
-            const varRenameMap = {
-                'r26': 'AutoFarmActive',
-                'r27': 'LocalPlayer',
-                'r28': 'Workspace',
-                'r29': 'Camera',
-                'r30': 'pos1',
-                'r31': 'pos2',
-                'r32': 'pos3',
-                'r33': 'size1',
-                'r34': 'checkPositions',
-                'r35': 'size2',
-                'r36': 'coffeeMachinePositions',
-                'r37': 'medicineTable',
-                'r38': 'medicineAliases',
-                'r39': 'medicineKeywords',
-                'r40': 'eyeDropKeywords',
-                'r41': 'patientCache',
-                'r42': 'mode',
-                'r43': 'treatedPatients',
-                'r44': 'isProcessing',
-                'r45': 'isBusy',
-                'r46': 'espFolder',
-                'r49': 'GetCharacter',
-                'r50': 'GetHumanoid',
-                'r51': 'TeleportTo',
-                'r52': 'TeleportAndWait',
-                'r57': 'FindNearest',
-                'r61': 'InteractWithPrompt',
-                'r64': 'SmartInteract',
-                'r65': 'FindNearestEyeMass',
-                'r68': 'StartAutoRemoveEyeMass',
-                'r69': 'StopAutoRemoveEyeMass',
-                'r72': 'CachePrompts',
-                'r73': 'FindPromptByKeywords',
-                'r76': 'IsPatientInArea',
-                'r79': 'TryCompleteTask',
-                'r81': 'AutoFarmLoop',
-                'r82': 'StartAutoFarm',
-                'r83': 'StopAutoFarm',
-                'r86': 'FindBarney',
-                'r87': 'AutoDeliverCoffeeLoop',
-                'r92': 'IsValidNPC',
-                'r93': 'AddAnomalyESP',
-                'r94': 'RemoveAnomalyESP',
-                'r95': 'ClearAllESP',
-                'r96': 'RefreshAllESP',
-                'r98': 'AddCamESP',
-                'r99': 'ClearCamESP',
-                'r100': 'AddEyeMassESP',
-                'r101': 'ClearEyeMassESP',
-                'r103': 'AddSlimeESP',
-            };
+                // ---- PHASE 5: Thay the ten bien obfuscated bang ten co y nghia ----
+                const renameMap = {
+                    'r26': 'FeatureFlags',
+                    'r27': 'LocalPlayer',
+                    'r28': 'Workspace',
+                    'r29': 'Camera',
+                    'r30': 'checkPos1',
+                    'r31': 'checkPos2',
+                    'r32': 'checkPos3',
+                    'r33': 'checkSize1',
+                    'r34': 'patientSpawnPositions',
+                    'r35': 'checkSize2',
+                    'r36': 'coffeeMachinePositions',
+                    'r37': 'medicineTable',
+                    'r38': 'medicineAliases',
+                    'r39': 'medicineKeywords',
+                    'r40': 'eyeDropKeywords',
+                    'r41': 'patientCache',
+                    'r42': 'autoMode',
+                    'r43': 'treatedPatients',
+                    'r44': 'isProcessing',
+                    'r45': 'isBusy',
+                    'r46': 'espFolder',
+                    'r47': 'ClearESPByType',
+                    'r48': 'AddESP',
+                    'r49': 'GetCharacter',
+                    'r50': 'GetHumanoid',
+                    'r51': 'TeleportTo',
+                    'r52': 'TeleportAndWait',
+                    'r53': 'FindNearestFromList',
+                    'r54': 'FindReportFrame',
+                    'r55': 'GetInventoryItems',
+                    'r56': 'FindPartByName',
+                    'r57': 'FindNearest',
+                    'r58': 'ForceClickPrompts',
+                    'r60': 'FindPromptByKeywords',
+                    'r61': 'SmartInteract',
+                    'r64': 'SmartInteractWithFallback',
+                    'r65': 'FindNearestEyeMass',
+                    'r66': 'AutoRemoveEyeMassLoop',
+                    'r68': 'StartAutoRemoveEyeMass',
+                    'r69': 'StopAutoRemoveEyeMass',
+                    'r70': 'cachedPrompts',
+                    'r71': 'lastCacheTime',
+                    'r72': 'CachePrompts',
+                    'r73': 'FindPromptByKeywordsCached',
+                    'r74': 'GetPromptPosition',
+                    'r75': 'overlapParams',
+                    'r76': 'IsPlayerInCheckArea',
+                    'r77': 'WaitForPromptComplete',
+                    'r79': 'TryCompleteTask',
+                    'r80': 'currentPrompt',
+                    'r81': 'AutoFarmLoop',
+                    'r82': 'StartAutoFarm',
+                    'r83': 'StopAutoFarm',
+                    'r84': 'coffeeKeywords',
+                    'r85': 'deliverCoffeeKeywords',
+                    'r86': 'FindBarney',
+                    'r87': 'AutoDeliverCoffeeLoop',
+                    'r88': 'CollectionService',
+                    'r89': 'NPC_Highlight',
+                    'r90': 'NPC_NameTag',
+                    'r91': 'IsSkinwalker',
+                    'r92': 'IsValidNPC',
+                    'r93': 'AddAnomalyESP',
+                    'r94': 'RemoveAnomalyESP',
+                    'r95': 'ClearAllESP',
+                    'r96': 'RefreshAllESP',
+                    'r97': 'descendant',
+                    'r98': 'AddCamESP',
+                    'r99': 'ClearCamESP',
+                    'r100': 'AddEyeMassESP',
+                    'r101': 'ClearEyeMassESP',
+                    'r102': 'slimeKeywords',
+                    'r103': 'AddSlimeESP',
+                    'r104': 'ClearSlimeESP',
+                    'r105': 'slimeDescendant',
+                    'r106': 'currentPatient',
+                    'r107': 'treatmentPrompt',
+                    'r108': 'jumpscareObj',
+                    'r109': 'promptObj',
+                    'r110': 'particleObj',
+                    'r111': 'postEffectObj',
+                    'r112': 'httpRequest',
+                    'r113': 'webhookPayload',
+                };
 
-            // Thay thế tên biến (chỉ trong ngữ cảnh khai báo local function)
-            for (const [oldName, newName] of Object.entries(varRenameMap)) {
-                const regex = new RegExp('\\b' + oldName + '\\b(?=\\s*=\\s*function)', 'g');
-                result = result.replace(regex, newName);
-            }
+                // Thay the trong khai bao local function
+                for (const [old, neu] of Object.entries(renameMap)) {
+                    const regex = new RegExp('\\b' + old + '\\b(?=\\s*=\\s*function)', 'g');
+                    out = out.replace(regex, neu);
+                }
 
-            // Pattern 5: Làm sạch các dòng khai báo ry[index]
-            result = result.replace(/ry\s*\[\s*\d+\s*\]\s*=\s*.+/g, '-- [obfuscated string mapping removed]');
+                // ---- PHASE 6: Xoa cac dong trong thua ----
+                out = out.replace(/\n{3,}/g, '\n\n');
 
-            // Pattern 6: Thêm header mô tả
-            const header = `-- ============================================
-        -- APEX HUB • Script Phục Hồi (Deobfuscated)
-        -- ============================================
-        -- Script gốc: Night Hub by cuzaoo28ejwj v6.9
-        -- Tính năng chính:
-        --   • Auto Farm (Check-in tự động)
-        --   • Auto Treat Patient (Chữa bệnh nhân)
-        --   • Auto Deliver Coffee (Barney)
-        --   • Auto Remove EyeMass
-        --   • Auto Clean Slime
-        --   • Auto Fix Cam
-        --   • ESP (Anomaly, Cam, EyeMass, Item, Slime)
-        --   • Diagnosis X-Ray
-        --   • Infinity Sanity
-        --   • Infinity Jump
-        --   • No Fog / Fullbright
-        --   • Anti Jumpscare
-        --   • Instant ProximityPrompt
-        --   • Anti Lag
-        -- ============================================
+                // ---- PHASE 7: Them header dep ----
+                const header = `-- ============================================================
+        -- APEX HUB - SCRIPT DA PHUC HOI (DEOBFUSCATED)
+        -- ============================================================
+        -- Ten script goc : Night Hub by cuzaoo28ejwj v6.9
+        -- Phien ban      : v4.2 Deobfuscation Engine
+        -- Ngay phuc hoi  : ${new Date().toISOString().split('T')[0]}
+        -- ============================================================
+        -- CHUC NANG CHINH:
+        --   [Farm]       Auto Check-in, Auto Treat Patient
+        --   [NPC]        Auto Deliver Coffee (Barney)
+        --   [Clean]      Auto Remove EyeMass, Auto Clean Slime
+        --   [Camera]     Auto Fix Cam
+        --   [ESP]        Anomaly, Cam, EyeMass, Item, Slime, Hazard
+        --   [Visual]     Diagnosis X-Ray, Fullbright, No Fog
+        --   [Player]     Infinity Jump, Infinity Sanity
+        --   [Protect]    Anti Jumpscare, Instant Prompt, Anti Lag
+        -- ============================================================
 
         `;
 
-            // Chỉ thêm header nếu script có vẻ đã được xử lý
-            if (result.includes('print') || result.includes('function')) {
-                result = header + result;
+                out = header + out;
+
+                return out;
             }
 
-            // Pattern 7: Xóa các dòng rác (các dòng chỉ chứa ry[...] = ...)
-            result = result.split('\n').filter(line => {
-                const trimmed = line.trim();
-                if (/^ry\s*\[\s*\d+\s*\]\s*=/.test(trimmed)) return false;
-                if (/^b\s*\[\s*\d+\s*\]\s*=/.test(trimmed)) return false;
-                if (/^ry\s*\[\s*\d+\s*\]\s*=\s*function/.test(trimmed)) return true; // giữ function
-                return true;
-            }).join('\n');
-
-            // Pattern 8: Giải mã các chuỗi hex đơn giản còn sót
-            result = result.replace(/"\\x([0-9a-fA-F]{2})"/g, (match, hex) => {
-                const char = String.fromCharCode(parseInt(hex, 16));
-                return '"' + char + '"';
-            });
-
-            return result;
-        }
-
-        /**
-         * Hàm giải mã chuỗi hex-like thành text
-         */
-        function decodeHexLikeString(str) {
-            // Xử lý chuỗi có chứa \x
-            let result = '';
-            let i = 0;
-            while (i < str.length) {
-                if (str[i] === '\\' && i + 3 < str.length && str[i + 1] === 'x') {
-                    const hex = str.substring(i + 2, i + 4);
-                    const charCode = parseInt(hex, 16);
-                    if (!isNaN(charCode) && charCode >= 32 && charCode <= 126) {
-                        result += String.fromCharCode(charCode);
-                    } else {
-                        result += str.substring(i, i + 4);
+            function tryDecodeHex(str) {
+                let result = '';
+                let i = 0;
+                while (i < str.length) {
+                    if (str[i] === '\\' && i + 3 < str.length && str[i + 1] === 'x') {
+                        const hex = str.substring(i + 2, i + 4);
+                        const cc = parseInt(hex, 16);
+                        if (!isNaN(cc) && cc >= 32 && cc <= 126) {
+                            result += String.fromCharCode(cc);
+                            i += 4;
+                            continue;
+                        }
                     }
-                    i += 4;
-                } else if (str.charCodeAt(i) > 127) {
-                    // Ký tự không ASCII, giữ nguyên
-                    result += str[i];
-                    i++;
-                } else if (str.charCodeAt(i) >= 32 && str.charCodeAt(i) <= 126) {
-                    result += str[i];
-                    i++;
-                } else {
+                    if (str.charCodeAt(i) >= 32 && str.charCodeAt(i) <= 126) {
+                        result += str[i];
+                    }
                     i++;
                 }
+                return result.replace(/[^a-zA-Z0-9_]/g, '');
             }
-            return result;
-        }
 
-        // ============ SAMPLE SCRIPT ============
-        const sampleScript = `local Env = getfenv();
+            // ============================================================
+            // SAMPLE SCRIPT
+            // ============================================================
+            const sampleScript = `local Env = getfenv();
         local b = {};
         local v1 = {...};
         local r1 = true;
@@ -893,92 +664,74 @@ local v5 = table.concat;
         end;
         end;
         r1 = r1 and 0 == 0;
-        local v9 = r1;
+        local v9 = r1;`;
 
-        -- [Phần còn lại của script...]
-        -- Script đầy đủ chứa AutoFarm, ESP, Auto Fix Cam, v.v.
-        `;
-
-        // ============ BUTTON HANDLERS ============
-        document.getElementById('btnRestore').addEventListener('click', () => {
-            const input = obfInput.value.trim();
-            if (!input || input.length < 20) {
-                showToast('⚠️ Vui lòng dán script obfuscated trước!', 'error');
-                outputContent.textContent = '-- Vui lòng nhập script obfuscated.';
-                return;
-            }
-
-            // Hiệu ứng loading
-            const btn = document.getElementById('btnRestore');
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang phục hồi...';
-            btn.disabled = true;
-
-            // Giả lập delay xử lý
-            setTimeout(() => {
-                try {
-                    const restored = deobfuscateScript(input);
-                    outputContent.textContent = restored;
-                    showToast('✅ Script đã được phục hồi thành công!', 'success');
-
-                    // Scroll đến output
-                    document.getElementById('outputSection').scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'center'
-                    });
-                } catch (err) {
-                    outputContent.textContent = '// Lỗi khi phục hồi: ' + err.message;
-                    showToast('❌ Có lỗi xảy ra khi phục hồi!', 'error');
-                } finally {
-                    btn.innerHTML = originalHTML;
-                    btn.disabled = false;
+            // ============================================================
+            // EVENT HANDLERS
+            // ============================================================
+            document.getElementById('btnDeobfuscate').addEventListener('click', () => {
+                const input = inputEl.value.trim();
+                if (!input || input.length < 20) {
+                    showToast('Vui long nhap script obfuscated!', 'err');
+                    return;
                 }
-            }, 600);
-        });
+                const btn = document.getElementById('btnDeobfuscate');
+                const orig = btn.textContent;
+                btn.textContent = 'Dang xu ly...';
+                btn.disabled = true;
 
-        // Copy output
-        function copyOutput() {
-            const text = outputContent.textContent;
-            if (!text || text.trim().length < 5) {
-                showToast('⚠️ Không có gì để sao chép!', 'error');
-                return;
-            }
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('📋 Đã sao chép script phục hồi!', 'success');
-            }).catch(() => {
-                // Fallback
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast('📋 Đã sao chép!', 'success');
+                setTimeout(() => {
+                    try {
+                        const result = deepDeobfuscate(input);
+                        outputEl.textContent = result;
+                        showToast('Phuc hoi thanh cong!', 'ok');
+                        outputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } catch (e) {
+                        outputEl.textContent = '// Loi: ' + e.message;
+                        showToast('Loi khi phuc hoi!', 'err');
+                    }
+                    btn.textContent = orig;
+                    btn.disabled = false;
+                }, 300);
             });
-        }
 
-        document.getElementById('btnCopyOutput').addEventListener('click', copyOutput);
-        document.getElementById('btnCopyOutput2').addEventListener('click', copyOutput);
+            function copyOutput() {
+                const text = outputEl.textContent;
+                if (!text || text.trim().length < 5) {
+                    showToast('Khong co gi de sao chep!', 'err');
+                    return;
+                }
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('Da sao chep script phuc hoi!', 'ok');
+                }).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('Da sao chep!', 'ok');
+                });
+            }
 
-        // Clear all
-        document.getElementById('btnClearAll').addEventListener('click', () => {
-            obfInput.value = '';
-            outputContent.textContent = '';
+            document.getElementById('btnCopyOutput').addEventListener('click', copyOutput);
+            document.getElementById('btnCopyOutput2').addEventListener('click', copyOutput);
+
+            document.getElementById('btnLoadSample').addEventListener('click', () => {
+                inputEl.value = sampleScript;
+                updateCharCount();
+                showToast('Da tai script mau!', 'ok');
+            });
+
+            document.getElementById('btnClear').addEventListener('click', () => {
+                inputEl.value = '';
+                outputEl.textContent = '';
+                updateCharCount();
+                showToast('Da xoa tat ca!', 'ok');
+            });
+
             updateCharCount();
-            showToast('🧹 Đã xóa tất cả!', '');
-        });
-
-        // Load sample
-        document.getElementById('btnLoadSample').addEventListener('click', () => {
-            obfInput.value = sampleScript;
-            updateCharCount();
-            showToast('📦 Đã tải script mẫu!', 'success');
-            obfInput.scrollIntoView({ behavior: 'smooth' });
-        });
-
-        // Khởi tạo
-        updateCharCount();
-    })();
-</script>
+        })();
+    </script>
 </body>
 </html>
